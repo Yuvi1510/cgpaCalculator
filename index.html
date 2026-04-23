@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Nepal CGPA & GPA Calculator for NEB & TU students. Supports A+, A, B+, B, C+, C, D+, D, E, F grading. Type grade or GPA - auto converts both ways.">
+    <meta name="keywords" content="Nepal CGPA calculator, GPA calculator, TU grade calculator, NEB grading system, SGPA calculator">
+    <meta name="author" content="EduTools Nepal">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Nepal CGPA & GPA Calculator | NEB & TU Grading">
+    <meta property="og:description" content="Free tool for Nepali students. Calculate CGPA with multiple subjects or convert percentage/GPA to grade instantly.">
+    <link rel="canonical" href="https://www.nepalgpacalc.com">
+    <title>Nepal CGPA & GPA Calculator | NEB & TU Grading System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="calculator-card">
+        <div class="card-header">
+            <div>
+                <h1><i class="fas fa-graduation-cap"></i> Nepal CGPA & GPA Calculator</h1>
+                <div class="subtitle">NEB + TU Grading • A+, A, B+, B, C+, C, D+, D, E, F</div>
+            </div>
+            <div class="toolbar">
+                <button class="icon-btn" id="darkBtn"><i class="fas fa-moon"></i> Dark</button>
+            </div>
+        </div>
+
+        <!-- Grading System Toggle -->
+        <div class="grading-toggle-area">
+            <span class="toggle-label"><i class="fas fa-school"></i> Grading System:</span>
+            <div class="toggle-group">
+                <button class="toggle-btn active" data-system="neb">📘 NEB (+2)</button>
+                <button class="toggle-btn" data-system="tu">🎓 TU (University)</button>
+            </div>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="cgpa-tab">
+                <i class="fas fa-calculator"></i> CGPA Calculator
+            </button>
+            <button class="tab-btn" data-tab="gpa-tab">
+                <i class="fas fa-chart-line"></i> GPA Calculator
+            </button>
+        </div>
+
+        <!-- CGPA Tab -->
+        <div id="cgpa-tab" class="tab-content active">
+            <div class="subjects-area">
+                <div id="subjectsContainer" class="subjects-list">
+                    <!-- Empty state will show here via JS -->
+                </div>
+                <button class="add-btn" id="addSubjectBtn"><i class="fas fa-plus-circle"></i> Add Subject</button>
+                <div class="ad-margin"><i class="fas fa-ad"></i> Advertisement Space</div>
+            </div>
+            <div class="results-wrapper">
+                <!-- Floating Result Card -->
+                <div class="floating-result" id="floatingResult">
+                    <div class="result-glow"></div>
+                    <div class="result-content">
+                        <span class="result-label">Your CGPA</span>
+                        <div class="result-cgpa" id="cgpaDisplay">0.00</div>
+                        <div class="result-classification" id="classification">—</div>
+                    </div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label"><i class="fas fa-book"></i> Total Credits</div>
+                        <div class="stat-value" id="totalCredits">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label"><i class="fas fa-star"></i> Grade Points</div>
+                        <div class="stat-value" id="totalPoints">0</div>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GPA Tab -->
+        <div id="gpa-tab" class="tab-content">
+            <div class="gpa-area">
+                <div class="gpa-card">
+                    <h3><i class="fas fa-percent"></i> Percentage → GPA & Grade</h3>
+                    <div class="gpa-input-group">
+                        <input type="number" id="percentageInput" step="0.01" min="0" max="100" placeholder="Enter your percentage">
+                        <div class="gpa-result-row">
+                            <div class="gpa-result-item">
+                                <span class="result-label">GPA</span>
+                                <span class="result-value" id="gpaFromPercentage">—</span>
+                            </div>
+                            <div class="gpa-result-item">
+                                <span class="result-label">Grade</span>
+                                <span class="result-value" id="gradeFromPercentage">—</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gpa-card">
+                    <h3><i class="fas fa-star"></i> GPA → Percentage & Grade</h3>
+                    <div class="gpa-input-group">
+                        <input type="number" id="gpaInput" step="0.01" min="0" max="4.0" placeholder="Enter your GPA">
+                        <div class="gpa-result-row">
+                            <div class="gpa-result-item">
+                                <span class="result-label">Percentage Range</span>
+                                <span class="result-value" id="percentageFromGPA">—</span>
+                            </div>
+                            <div class="gpa-result-item">
+                                <span class="result-label">Grade</span>
+                                <span class="result-value" id="gradeFromGPA">—</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gpa-card">
+                    <h3><i class="fas fa-font"></i> Grade → GPA & Percentage</h3>
+                    <div class="gpa-input-group">
+                        <select id="gradeSelect">
+                            <option value="">Select Grade</option>
+                            <option value="A+">A+ (Outstanding)</option>
+                            <option value="A">A (Excellent)</option>
+                            <option value="B+">B+ (Very Good)</option>
+                            <option value="B">B (Good)</option>
+                            <option value="C+">C+ (Satisfactory)</option>
+                            <option value="C">C (Acceptable)</option>
+                            <option value="D+">D+ (Basic)</option>
+                            <option value="D">D (Below Average)</option>
+                            <option value="E">E (Insufficient)</option>
+                            <option value="F">F (Fail)</option>
+                        </select>
+                        <div class="gpa-result-row">
+                            <div class="gpa-result-item">
+                                <span class="result-label">GPA</span>
+                                <span class="result-value" id="gpaFromGrade">—</span>
+                            </div>
+                            <div class="gpa-result-item">
+                                <span class="result-label">Percentage Range</span>
+                                <span class="result-value" id="percentageFromGrade">—</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="gpa-note">
+                <i class="fas fa-info-circle"></i> Based on NEB (National Examinations Board) Nepal grading system.
+            </div>
+        </div>
+
+        <footer>
+            <i class="fas fa-chart-simple"></i> Grade scale: A+(4.0), A(3.6), B+(3.2), B(2.8), C+(2.4), C(2.0), D+(1.6), D(1.2), E(0.8), F(0.0)
+        </footer>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
